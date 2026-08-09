@@ -19,3 +19,8 @@ spec:
         image: backend-image:latest
         ports:
         - containerPort: 5000
+        envFrom:
+        - configMapRef:
+            name: backend-configmap
+        - secretRef:
+            name: db-secret

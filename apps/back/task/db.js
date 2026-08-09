@@ -1,6 +1,6 @@
 import pgPromise from 'pg-promise';
 const pgp=pgPromise()
-const db = pgp('postgres://postgres:password@db:5432/tasks');
+const db = pgp(`postgres://${process.env.POSTGRES_USER}:${process.env.POSTGRES_PASSWORD}@${process.env.DB_HOST}:${process.env.DB_PORT}/${process.env.POSTGRES_DB}`);
 
 
 export const getTask=async()=>{
