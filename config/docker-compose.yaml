@@ -1,0 +1,33 @@
+version: '1.0'
+
+services:
+  db:
+    image: postgres
+    container_name: db-task
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tasks
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+  
+  back:
+    image: learning-back-image
+    container_name: back-task
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+  
+  front:
+    image: learining-front-image
+    container_name: front-task
+    ports:
+      - "3000:3000"
+    depends_on:
+      - back
+
+volumes:
+  pgdata:
